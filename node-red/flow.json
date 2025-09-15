@@ -1,0 +1,107 @@
+[
+    {
+        "id": "5646e84cf93c55d7",
+        "type": "mqtt in",
+        "z": "1",
+        "name": "MQTT In",
+        "topic": "#",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "2b5b58f7216caa3f",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 540,
+        "y": 560,
+        "wires": [
+            [
+                "ab3cbae8a5d0b593"
+            ]
+        ]
+    },
+    {
+        "id": "ab3cbae8a5d0b593",
+        "type": "function",
+        "z": "1",
+        "name": "format -> HTTP",
+        "func": "// Exemplo: formata a mensagem MQTT para enviar via HTTP\nmsg.headers = {};\nmsg.headers['Content-Type'] = 'application/json';\nmsg.payload = { event: msg.payload, timestamp: new Date().toISOString() };\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 740,
+        "y": 560,
+        "wires": [
+            [
+                "c847558dce2e6b3c",
+                "802e3db995b97aea"
+            ]
+        ]
+    },
+    {
+        "id": "c847558dce2e6b3c",
+        "type": "http request",
+        "z": "1",
+        "name": "Post to Backend",
+        "method": "POST",
+        "ret": "obj",
+        "url": "http://localhost:8000/api/events",
+        "tls": "",
+        "x": 940,
+        "y": 540,
+        "wires": [
+            [
+                "a976b527be7f650e"
+            ]
+        ]
+    },
+    {
+        "id": "802e3db995b97aea",
+        "type": "debug",
+        "z": "1",
+        "name": "Debug payload",
+        "active": true,
+        "console": "false",
+        "complete": "payload",
+        "x": 940,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "a976b527be7f650e",
+        "type": "debug",
+        "z": "1",
+        "name": "Backend response",
+        "active": true,
+        "console": "false",
+        "complete": "payload",
+        "x": 1140,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "2b5b58f7216caa3f",
+        "type": "mqtt-broker",
+        "name": "Local MQTT",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "nodered_client",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
