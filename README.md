@@ -42,8 +42,6 @@ Fluxo: **Dispositivos (MQTT) → Broker (Mosquitto) → Node-RED (processamento/
 6. Ver backend: `http://localhost:8000/health` e `http://localhost:8000/api/events/latest`
 7. Grafana: `http://localhost:3000` (admin/admin)
 
-## Como gravar a demo (siga `docs/video_script.txt`)
 
-## Observações finais
-- Substitua os nomes reais dos integrantes no README antes de subir para o Git.
-- Se for usar dados reais de atletas, adquira consentimento e siga normas de privacidade.
+
+
