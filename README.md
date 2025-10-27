@@ -3,7 +3,7 @@
 **Equipe:** Felipe Bernardes , Guilherme Romero , Vinicius Ribeiro , Gabriel Juarez
 
 
-(Edite os nomes no arquivo se quiser.)
+
 
 ## Resumo
 Plataforma IoT para coletar e transmitir telemetria e eventos de partidas do futebol feminino em tempo real. Dados são publicados via MQTT, processados na borda (Node-RED) e disponibilizados via API/dashboard (FastAPI + InfluxDB + Grafana).
